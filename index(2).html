@@ -1,0 +1,68 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>КИНОПРОКАТ / ARCHIVE OS</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b1417;color:#b9e8df;font:15px monospace}main{max-width:1000px;margin:auto;padding:24px}header{border-bottom:1px solid #37635e;padding-bottom:18px}h1{font-size:clamp(20px,4vw,32px);color:#72f5ce}small{color:#86aaa5}button,select{font:inherit;color:inherit;background:#142b2e;border:1px solid #477c74;padding:10px;cursor:pointer}button:disabled{opacity:.35;cursor:default}button:hover:not(:disabled){background:#28504b}section{border:1px solid #37635e;padding:16px;margin-top:16px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}#clock{font-size:38px;color:#ff7777}#files{display:grid;gap:6px}.file{display:flex;justify-content:space-between;text-align:left;overflow-wrap:anywhere}.file span:last-child{color:#80c8b7}progress{width:100%;accent-color:#72f5ce}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}a{color:#72f5ce}#status{min-height:24px;color:#ffcf80}details{margin-top:20px} .danger{border-color:#ff7777;color:#ff9999}</style><main><header><small>КОРПОРАТИВНЫЙ ПОДРЯДЧИК // NIGHT CITY</small><h1>КИНОПРОКАТ / ARCHIVE OS</h1><div class="row spread"><span id="mode">СЕАНС АКТИВЕН</span><strong id="clock">--:--</strong></div></header><section><div class="row spread"><span id="speed"></span><button id="alarm" class="danger">Активировать тревогу</button></div><p id="status" role="status">Выберите файл для расшифровки.</p><progress id="progress" max="1" value="0"></progress></section><section><small>/secure/archive/classified/</small><h2>Файлы</h2><div id="files"></div></section><section><h2 id="filename">Просмотр</h2><pre id="preview">Файл не выбран.</pre><div class="row"><button id="copy" disabled>Копировать</button><button id="cancel" disabled>Прервать операцию</button></div></section><section><h2>Локальные копии</h2><div id="copies">Нет файлов.</div></section><details><summary>Настройки сеанса (мастер)</summary><p>Перед игрой выберите отношения. Ссылка сохраняет настройку, но не синхронизирует сеансы.</p><div class="row"><select id="relation"><option value="hostile">Враждебные</option><option value="neutral">Нейтральные</option><option value="friendly">Дружеские</option></select><button id="share">Скопировать ссылку</button><button id="reset">Новый сеанс</button></div></details></main><script>
+const data=[
+  [
+    "OP-771_Личный_состав.dat",
+    "Досье трёх оперативников.",
+    "ARASAKA CORPORATION / INTERNAL SECURITY\nОперативная группа OP-771\nУровень доступа: 4. Конфиденциально.\n\nКомандир группы — Масато «Вектор» Исида\nBODY/REF/TECH/INT/COOL/PER/PSY: 14/18/12/16/18/16/16\nHP/DEF/Броня/ICE: 35/15/2/16\nСпециализация: координация операций, переговоры, тактическое планирование.\nИмпланты: Kiroshi, Kerenzikov.\n\nШтурмовой оперативник — Кэндзи «Критик» Курода\nBODY/REF/TECH/INT/COOL/PER/PSY: 16/20/10/12/14/16/18\nHP/DEF/Броня/ICE: 45/18/3/18\nСпециализация: ближний бой, устранение приоритетных целей.\nИмпланты: Sandevistan, Mantis Blades.\nПримечание: имеется дисциплинарное взыскание. Допущен к выполнению операций.\n\nНетраннер — Ник «Лабмем» Хейз\nBODY/REF/TECH/INT/COOL/PER/PSY: 10/14/18/20/14/16/16\nHP/DEF/Броня/ICE: 25/12/1/18\nСпециализация: электронная разведка, перехват управления, анализ данных.\nИмпланты: Kiroshi, кибердека.\n\nСтатус группы: готова к отправлению."
+  ],
+  [
+    "BLACK_PROJECT_OMEGA.pdf",
+    "Исследование чёрной упаковки энергетиков.",
+    "ARASAKA / MARKETING DIVISION\nPROJECT OMEGA\nСтрого конфиденциально до презентации.\n\nПроект разработки новой упаковки энергетического напитка ARASAKA BLACK.\nТребования к дизайну:\n• Чёрный цвет.\n• Больше чёрного цвета.\n• Логотип должен вызывать ощущение корпоративного превосходства.\n\nПредложенный слоган: «Спи после увольнения».\nРешение комиссии: отклонить. Слоган может негативно повлиять на восприятие условий труда в корпорации."
+  ],
+  [
+    "TRAVEL_LUNA_2077.pdf",
+    "Приказ о командировке на Луну.",
+    "ARASAKA / LOGISTICS DEPARTMENT\nРаспоряжение о транспортировке персонала №771-L\n\nПункт отправления: космопорт Найт-Сити.\nПункт назначения: Луна.\nПассажиры: оперативная группа OP-771.\nЦель командировки: получение носителя информации, представляющего корпоративную ценность.\nТранспортировка вооружения и боевых имплантов согласована.\nРасходы на проживание и перелёт покрываются корпорацией.\nРасходы на развлекательные мероприятия, экскурсии и приобретение лунных сувениров компенсации не подлежат.\n\nСтатус: перелёт подтверждён."
+  ],
+  [
+    "ADAM_SMASHER_PRIVATE.mp4",
+    "Инструктаж по технике безопасности.",
+    "Ежегодный инструктаж по технике безопасности\nПродолжительность: 00:47\n\nРасшифровка видеозаписи:\nАдам Смэшер стоит перед камерой и монотонно читает текст с телесуфлёра.\n«Сотрудники корпорации являются её главным ресурсом. Бережное отношение к коллегам является обязанностью каждого сотрудника».\nДлительная пауза.\n«Я не буду это повторять».\nГолос за кадром: «Спасибо, мистер Смэшер. Этого достаточно».\nЗапись заканчивается."
+  ],
+  [
+    "HR_Дисциплинарное_дело_041.pdf",
+    "Выговор за самовольную ликвидацию гражданского лица.",
+    "ARASAKA / HUMAN RESOURCES\nДисциплинарное дело №041\nДля внутреннего использования.\n\nОбвиняемый: Кэндзи «Критик» Курода, штурмовой оперативник группы OP-771.\nНарушение: несанкционированное устранение гражданского лица вне рамок служебной операции.\nПрофессиональная деятельность погибшего: звукорежиссёр.\nОбъяснение сотрудника: «Творческие разногласия».\n\nРешение комиссии:\nПризнать действия сотрудника нарушением корпоративного регламента. Учитывая профессиональную ценность оперативника, ограничиться дисциплинарным взысканием.\nРасходы на урегулирование последствий удержать из премии сотрудника.\n\nДело закрыто. Сотрудник восстановлен в полном объёме служебных обязанностей."
+  ],
+  [
+    "EDGERUNNERS_3_FINAL.mp4",
+    "Семисекундный видеоролик.",
+    "Описание видеоряда: чёрный экран, надпись EDGERUNNERS 3 / СКОРО. Продолжительность: 7 секунд.\n\nАвтор: отдел маркетинга.\nСтатус проекта: ожидает утверждения.\nРежиссёр: не назначен.\nСценарий: отсутствует.\nБюджет: не согласован.\nДата премьеры: уже объявлена."
+  ],
+  [
+    "AUDIO_Достоверность_источника.txt",
+    "Исходный аудиофайл не подтверждён.",
+    "ARASAKA / INTELLIGENCE DIVISION\nПредварительное аналитическое заключение\n\nОбъект исследования: ранее не опубликованная музыкальная композиция Давида Подсядло.\nСогласно полученным сведениям, аудиозапись может содержать зашифрованные данные, компрометирующие корпорацию.\n\nВ ходе проверки установлено:\nОригинальный аудиофайл не предоставлен ни одним из источников.\nВсе полученные сведения основаны на заявлениях третьих лиц.\nНезависимое подтверждение существования композиции отсутствует.\n\nРекомендация аналитического отдела: отложить операцию до получения дополнительных доказательств.\nОтвет руководства: рекомендация отклонена. Операцию продолжить."
+  ],
+  [
+    "CONFIDENTIAL_SALARY.xlsx",
+    "Зарплаты руководства подрядчика.",
+    "КИНОПРОКАТ / БУХГАЛТЕРИЯ\nЕжемесячные расходы на персонал (€$)\n\nГенеральный директор: 85 000\nЗаместитель директора: 62 000\nКонсультант директора: 34 000\nНачальник охраны: 4 200\nСистемный администратор: 2 800\nАдминистратор ресепшена: 1 900\n\nДополнительные расходы:\nКорпоративный тимбилдинг руководства: 48 000 €$.\nЗамена неисправного принтера: 240 €$.\nЗамена принтера отклонена в связи с необходимостью оптимизации расходов."
+  ],
+  [
+    "LUNA_PALACE_SECRET.zip",
+    "Общедоступные туристические фотографии.",
+    "СОДЕРЖИМОЕ АРХИВА\npalace_exterior.jpg\nmain_hall.jpg\nlunar_view.jpg\nguest_terrace.jpg\nrestaurant_menu.pdf\n\nREADME.txt\nФотографии скачаны с официального туристического сайта лунного дворца.\nИспользовать для подготовки презентации.\nНе забыть удалить водяные знаки перед совещанием."
+  ],
+  [
+    "PRINTER_INCIDENT_2073.pdf",
+    "Расследование исчезновения картриджа.",
+    "КИНОПРОКАТ / ВНУТРЕННЕЕ РАССЛЕДОВАНИЕ\nДело о пропаже корпоративного имущества\n\nПредмет расследования: картридж для принтера.\nСтоимость имущества: 19 €$.\nПродолжительность расследования: 11 месяцев.\nОпрошено сотрудников: 24.\nИзучено записей видеонаблюдения: 380 часов.\nОбщая стоимость расследования: 12 640 €$.\nЗаключение: местонахождение картриджа не установлено.\n\nКомментарий системного администратора:\n«Он в принтере, идиоты»."
+  ],
+  [
+    "RELATIONS_ARASAKA_INTERNAL.pdf",
+    "Жалоба на отсутствие безлактозного молока.",
+    "ARASAKA / INTERNAL RELATIONS\nКоллективная жалоба сотрудников\n\nМы, нижеподписавшиеся сотрудники аналитического отдела, выражаем обеспокоенность отсутствием безлактозного молока в корпоративной столовой.\nСчитаем данную ситуацию несовместимой с заявленными ценностями корпорации.\nКоличество подписей: 47.\n\nОтвет руководства:\nСотрудникам рекомендовано рассмотреть возможность установки соответствующих биологических имплантов.\nРасходы на имплантацию возлагаются на сотрудников.\n\nСтатус обращения: решено."
+  ],
+  [
+    "DO_NOT_OPEN.txt",
+    "Личная записка.",
+    "Не открывать.\nС уважением, Деннис.\n\nP.S. Если вы это читаете, значит, вы уже открыли файл. Именно из-за таких людей у нас проблемы с информационной безопасностью."
+  ]
+];
+const $=id=>document.getElementById(id), speeds={hostile:[20,40],neutral:[15,30],friendly:[10,20]};const key='kinoprokat-v1:'+location.search;let s;try{s=JSON.parse(sessionStorage.getItem(key))}catch{};function fresh(){return {relation:Object.hasOwn(speeds,new URLSearchParams(location.search).get('relation'))?new URLSearchParams(location.search).get('relation'):'neutral',deadline:null,opened:[],copied:[],selected:null,job:null}}s=s||fresh();function save(){sessionStorage.setItem(key,JSON.stringify(s))}function locked(){return s.deadline!==null&&Date.now()>=s.deadline}function start(i,type){if(locked()||s.job)return;s.selected=i;let seconds=speeds[s.relation][type==='open'?0:1];s.job={i,type,start:Date.now(),end:Date.now()+seconds*1000};save();render()}function tick(){if(s.job){let j=s.job;if(j.end<=Date.now()&&(s.deadline===null||j.end<=s.deadline)){let list=j.type==='open'?s.opened:s.copied;if(!list.includes(j.i))list.push(j.i);s.job=null;save();render()}else if(locked()){s.job=null;save();render()}}let remaining=s.deadline===null?null:Math.max(0,Math.ceil((s.deadline-Date.now())/1000));$('clock').textContent=remaining===null?'--:--':`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;$('progress').value=s.job?Math.min(1,(Date.now()-s.job.start)/(s.job.end-s.job.start)):0;if(locked()&&$('mode').textContent!=='АРХИВ ЗАБЛОКИРОВАН')render()}
+function render(){let l=locked(),j=s.job,i=s.selected;$('mode').textContent=l?'АРХИВ ЗАБЛОКИРОВАН':s.deadline?'ТРЕВОГА // LOCKDOWN':'СЕАНС АКТИВЕН';$('alarm').disabled=s.deadline!==null;$('relation').value=s.relation;$('relation').disabled=!!j||s.deadline!==null||s.opened.length>0;$('speed').textContent=`Открытие: ${speeds[s.relation][0]} сек. / копирование: ${speeds[s.relation][1]} сек.`;$('status').textContent=l?'Доступ прекращён. Локальные копии сохранены.':j?(j.type==='open'?'Расшифровка: ':'Копирование: ')+data[j.i][0]:'Терминал готов.';$('files').replaceChildren();data.forEach((f,n)=>{let b=document.createElement('button');b.className='file';b.disabled=!!j||l;let a=document.createElement('span'),c=document.createElement('span');a.textContent=f[0];c.textContent=s.copied.includes(n)?'КОПИЯ':s.opened.includes(n)?'ОТКРЫТ':'LOCK';b.append(a,c);b.onclick=()=>{s.selected=n;if(!s.opened.includes(n))start(n,'open');else{save();render()}};$('files').append(b)});$('filename').textContent=i===null?'Просмотр':data[i][0];$('preview').textContent=i===null?'Файл не выбран.':l&&!s.copied.includes(i)?'Доступ прекращён.':s.copied.includes(i)?data[i][2]:s.opened.includes(i)?data[i][1]:'Данные зашифрованы.';$('copy').disabled=l||!!j||i===null||!s.opened.includes(i)||s.copied.includes(i);$('cancel').disabled=!j||l;$('copies').replaceChildren();if(!s.copied.length)$('copies').textContent='Нет файлов.';s.copied.forEach(n=>{let p=document.createElement('p'),a=document.createElement('a');a.textContent=data[n][0]+' — получить копию (.txt)';a.href=URL.createObjectURL(new Blob([data[n][0]+'\n\n'+data[n][2]],{type:'text/plain;charset=utf-8'}));a.download=data[n][0]+'.txt';p.append(a);$('copies').append(p)});tickClock()}
+function tickClock(){if(s.deadline===null)$('clock').textContent='--:--'}$('alarm').onclick=()=>{if(s.deadline===null){s.deadline=Date.now()+300000;save();render()}};$('copy').onclick=()=>start(s.selected,'copy');$('cancel').onclick=()=>{s.job=null;save();render()};$('relation').onchange=e=>{s.relation=e.target.value;save();render()};$('reset').onclick=()=>{if(confirm('Удалить прогресс этого сеанса?')){s=fresh();save();render()}};$('share').onclick=async()=>{let u=new URL(location.href);u.searchParams.set('relation',s.relation);try{await navigator.clipboard.writeText(u.href);$('status').textContent='Ссылка скопирована.'}catch{prompt('Ссылка на сеанс',u.href)}};render();tick();setInterval(tick,100);
+</script></html>
